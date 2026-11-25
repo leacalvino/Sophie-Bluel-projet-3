@@ -51,9 +51,9 @@ fetch("http://localhost:5678/api/categories")
       filtre.textContent = categorie.name;
       filtres.appendChild(filtre);
 
-    filtre.addEventListener("click", () => {
-      const projetsFiltres = tousLesProjets.filter((article) => {
-      return article.categoryId === categorie.id;
+      filtre.addEventListener("click", () => {
+        const projetsFiltres = tousLesProjets.filter((article) => {
+          return article.categoryId === categorie.id;
         });
 
         afficherProjets(projetsFiltres);
@@ -65,3 +65,46 @@ fetch("http://localhost:5678/api/categories")
       });
     });
   });
+
+// CONNEXION
+const formulaire = document.querySelector("#login-form");
+
+if (formulaire) {
+  const email = document.querySelector("#email");
+  const motDePasse = document.querySelector("#mdp");
+  const erreurConnexion = document.querySelector("#erreur-connexion");
+
+  formulaire.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const emailSaisi = email.value;
+    const motDePasseSaisi = motDePasse.value;
+
+    fetch("http://localhost:5678/api/users/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        email: emailSaisi,
+        password: motDePasseSaisi,
+      }),
+    })
+      .then((response) => {
+        return response.json().then((data) => {
+          if (!response.ok) {
+            throw new Error(data.message || "Identifiants incorrects");
+          }
+
+          return data;
+        });
+      })
+      .then((data) => {
+        localStorage.setItem("token", data.token);
+        window.location.href = "index.html";
+      })
+      .catch((error) => {
+        erreurConnexion.textContent = error.message;
+      });
+  });
+}
