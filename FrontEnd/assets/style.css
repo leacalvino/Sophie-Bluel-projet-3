@@ -133,6 +133,7 @@ body {
   margin: auto;
   font-family: "Work Sans";
   font-size: 14px;
+  background-color: #fffef8;
 }
 
 header {
@@ -171,6 +172,7 @@ nav ul {
   display: flex;
   align-items: center;
   list-style-type: none;
+  gap: 30px;
 }
 
 nav li {
@@ -188,11 +190,11 @@ nav img {
   height: 22px;
 }
 
-nav li.active {
-  font-weight: bold;
+li:hover {
+  color: #b1663c;
 }
 
-li:hover {
+a:hover {
   color: #b1663c;
 }
 
@@ -239,7 +241,7 @@ li:hover {
   line-height: 100%;
   text-align: center;
   padding: 8px 20px;
-  background-color: white;
+  background-color: #fffef8;
   border: 1px solid #1d6154;
   border-radius: 60px;
   color: #1d6154;
@@ -265,18 +267,25 @@ li:hover {
 #contact {
   width: 50%;
   margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
+
 #contact > * {
   text-align: center;
 }
 #contact h2 {
   margin-bottom: 20px;
+  font-size: 30px;
 }
+
 #contact form {
   text-align: left;
   margin-top: 30px;
   display: flex;
   flex-direction: column;
+  width: 379px;
 }
 
 #contact input {
@@ -293,19 +302,44 @@ li:hover {
   box-shadow: 0px 4px 14px rgba(0, 0, 0, 0.09);
 }
 
+#contact p {
+  font-size: 16px;
+  height: 19px;
+  width: 404px;
+  font-weight: 400;
+}
+
 input[type="submit"] {
   font-family: "Syne";
   font-weight: 700;
   color: white;
   background-color: #1d6154;
   margin: 2em auto;
-  width: 180px;
+  width: 179px;
   text-align: center;
   border-radius: 60px;
+  height: 36px;
+}
+
+footer {
+  background-color: white;
+  height: 60px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
 }
 
 footer nav ul {
   display: flex;
   justify-content: flex-end;
-  margin: 2em;
+  margin: 0;
+  padding-right: 40px;
+}
+
+footer li {
+  font-family: "Work Sans", sans-serif;
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 100%;
+  font-style: light;
 }
