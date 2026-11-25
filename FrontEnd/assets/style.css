@@ -134,11 +134,13 @@ body {
   font-family: "Work Sans";
   font-size: 14px;
 }
+
 header {
   display: flex;
   justify-content: space-between;
   margin: 50px 0;
 }
+
 section {
   margin: 50px 0;
 }
@@ -164,19 +166,36 @@ h2 {
   font-size: 30px;
   color: #1d6154;
 }
+
 nav ul {
   display: flex;
   align-items: center;
   list-style-type: none;
 }
+
 nav li {
   padding: 0 10px;
   font-size: 1.2em;
 }
 
+nav a {
+  color: #000;
+  text-decoration: none;
+}
+
+nav img {
+  width: 22px;
+  height: 22px;
+}
+
+nav li.active {
+  font-weight: bold;
+}
+
 li:hover {
   color: #b1663c;
 }
+
 #introduction {
   display: flex;
   align-items: center;
