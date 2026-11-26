@@ -166,6 +166,7 @@ h2 {
   font-weight: 700;
   font-size: 30px;
   color: #1d6154;
+  margin: 40px;
 }
 
 nav ul {
@@ -223,7 +224,6 @@ a:hover {
 }
 #portfolio h2 {
   text-align: center;
-  margin-bottom: 1em;
 }
 
 .filtres {
@@ -231,7 +231,11 @@ a:hover {
   justify-content: center;
   gap: 10px;
   margin-bottom: 30px;
-  padding: 16px 8px;
+  padding: 8px;
+}
+
+.filtres[hidden] {
+  display: none;
 }
 
 .filtres button {
@@ -342,4 +346,40 @@ footer li {
   font-size: 14px;
   line-height: 100%;
   font-style: light;
+}
+
+/** ACCUEIL CONNEXION **/
+
+#edition {
+  background-color: #000;
+  color: white;
+  height: 59px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-family: "Work Sans", sans-serif;
+  font-size: 14px;
+}
+
+#edition[hidden] {
+  display: none;
+}
+
+.titre-projets {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  margin: 50px;
+}
+
+#modifier-projets {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: "Work Sans", sans-serif;
+  font-size: 14px;
+  color: #000;
+  cursor: pointer;
 }

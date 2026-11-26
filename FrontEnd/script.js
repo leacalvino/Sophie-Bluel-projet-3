@@ -100,11 +100,29 @@ if (formulaire) {
         });
       })
       .then((data) => {
-        localStorage.setItem("token", data.token);
+        localStorage.setItem("connexion", data.token);
         window.location.href = "index.html";
       })
       .catch((error) => {
         erreurConnexion.textContent = error.message;
       });
+  });
+}
+
+//ACCUEIL CONNECTE
+const connexion = localStorage.getItem("connexion");
+
+if (connexion) {
+  document.querySelector("#edition").hidden = false;
+  document.querySelector("#modifier-projets").hidden = false;
+  document.querySelector("#lien-connexion").textContent = "logout";
+  document.querySelector(".filtres").hidden = true;
+
+  const lienConnexion = document.querySelector("#lien-connexion");
+
+  lienConnexion.addEventListener("click", (event) => {
+    event.preventDefault();
+    localStorage.removeItem("connexion");
+    window.location.href = "index.html";
   });
 }
