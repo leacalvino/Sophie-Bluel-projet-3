@@ -126,3 +126,38 @@ if (connexion) {
     window.location.href = "index.html";
   });
 }
+
+// OUVERTURE ET FERMETURE DE LA MODALE
+
+const boutonModifier = document.querySelector("#modifier-projets");
+const fenetreModale = document.querySelector("#fenetre-modale");
+const fermerGalerie = document.querySelector("#fermer-galerie");
+const fermerAjout = document.querySelector("#fermer-ajout");
+
+// Ouvrir la modale
+function ouvrirModale() {
+  fenetreModale.hidden = false;
+  fenetreModale.setAttribute("aria-hidden", "false");
+}
+
+// Fermer la modale
+function fermerModale() {
+  fenetreModale.hidden = true;
+  fenetreModale.setAttribute("aria-hidden", "true");
+}
+
+// Cliquer sur Modifier
+if (boutonModifier && fenetreModale) {
+  boutonModifier.addEventListener("click", ouvrirModale);
+
+  // Cliquer sur les croix
+  fermerGalerie.addEventListener("click", fermerModale);
+  fermerAjout.addEventListener("click", fermerModale);
+
+  // Cliquer en dehors de la fenêtre blanche
+  fenetreModale.addEventListener("click", (event) => {
+    if (event.target === fenetreModale) {
+      fermerModale();
+    }
+  });
+}

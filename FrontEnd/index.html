@@ -65,14 +65,45 @@
         </article>
       </section>
 
-      <div class="titre-projets">
-  <h2>Mes Projets</h2>
-  <button id="modifier-projets" hidden>
-    <i class="fa-solid fa-pen-to-square"></i> modifier</button>
-</div>
+      <section id="portfolio">
+        <div class="titre-projets">
+          <h2>Mes Projets</h2>
+          <button id="modifier-projets" hidden>
+            <i class="fa-solid fa-pen-to-square"></i> modifier
+          </button>
+        </div>
+
         <div class="filtres"></div>
         <div class="gallery"></div>
       </section>
+
+      <!-- FENÊTRE MODALE -->
+      <div id="fenetre-modale" class="modal" aria-hidden="true" hidden>
+        <div class="contenu-modale">
+          <!-- PREMIÈRE VUE : GALERIE -->
+          <div id="vue-galerie">
+            <button id="fermer-galerie" type="button">×</button>
+
+            <h2>Galerie photo</h2>
+
+            <div id="galerie-modale"></div>
+
+            <hr />
+
+            <button id="ajouter-photo" type="button">Ajouter une photo</button>
+          </div>
+
+          <!-- DEUXIÈME VUE : AJOUT PHOTO -->
+          <div id="vue-ajout-photo" hidden>
+            <button id="retour-galerie" type="button">←</button>
+            <button id="fermer-ajout" type="button">×</button>
+
+            <h2>Ajout photo</h2>
+
+            <!-- Le formulaire sera construit ensuite -->
+          </div>
+        </div>
+      </div>
 
       <section id="contact">
         <h2>Contact</h2>
