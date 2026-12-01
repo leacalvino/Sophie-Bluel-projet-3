@@ -32,9 +32,51 @@ function afficherProjetsModale(projets) {
     img.src = article.imageUrl;
     img.alt = article.title;
 
+    // Créer le bouton de suppression
+    const boutonSupprimer = document.createElement("button");
+    boutonSupprimer.type = "button";
+    boutonSupprimer.setAttribute("aria-label", "Supprimer " + article.title);
+
+    const iconePoubelle = document.createElement("i");
+    iconePoubelle.classList.add("fa-solid", "fa-trash-can");
+
+    // Au clic sur la poubelle
+    boutonSupprimer.addEventListener("click", () => {
+      supprimerProjet(article.id);
+    });
+
+    boutonSupprimer.appendChild(iconePoubelle);
+
     figure.appendChild(img);
+    figure.appendChild(boutonSupprimer);
+
     galerieModale.appendChild(figure);
   });
+}
+
+// Supprimer un projet
+function supprimerProjet(id) {
+  fetch(`http://localhost:5678/api/works/${id}`, {
+    method: "DELETE",
+    headers: {
+      Authorization: `Bearer ${connexion}`,
+    },
+  })
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error("La suppression a échoué");
+      }
+
+      tousLesProjets = tousLesProjets.filter((projet) => {
+        return projet.id !== id;
+      });
+
+      afficherProjets(tousLesProjets);
+      afficherProjetsModale(tousLesProjets);
+    })
+    .catch((error) => {
+      console.error(error);
+    });
 }
 
 // Récupérer les projets

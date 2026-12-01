@@ -491,3 +491,23 @@ footer li {
   font-weight: 700;
   cursor: pointer;
 }
+
+/* BOUTONS DE SUPPRESSION DE LA GALERIE MODALE */
+
+#galerie-modale figure {
+  position: relative;
+}
+
+#galerie-modale button {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 30px;
+  height: 30px;
+  background-color: black;
+  color: white;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 15px;
+}
