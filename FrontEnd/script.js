@@ -19,12 +19,31 @@ function afficherProjets(projets) {
   });
 }
 
+// Afficher les projets dans la modale
+function afficherProjetsModale(projets) {
+  const galerieModale = document.querySelector("#galerie-modale");
+
+  galerieModale.innerHTML = "";
+
+  projets.forEach((article) => {
+    const figure = document.createElement("figure");
+    const img = document.createElement("img");
+
+    img.src = article.imageUrl;
+    img.alt = article.title;
+
+    figure.appendChild(img);
+    galerieModale.appendChild(figure);
+  });
+}
+
 // Récupérer les projets
 fetch("http://localhost:5678/api/works")
   .then((response) => response.json())
   .then((data) => {
     tousLesProjets = data;
     afficherProjets(tousLesProjets);
+    afficherProjetsModale(tousLesProjets);
   });
 
 // Récupérer les catégories
@@ -134,10 +153,17 @@ const fenetreModale = document.querySelector("#fenetre-modale");
 const fermerGalerie = document.querySelector("#fermer-galerie");
 const fermerAjout = document.querySelector("#fermer-ajout");
 
+const boutonAjouterPhoto = document.querySelector("#ajouter-photo");
+const vueGalerie = document.querySelector("#vue-galerie");
+const vueAjoutPhoto = document.querySelector("#vue-ajout-photo");
+const boutonRetourGalerie = document.querySelector("#retour-galerie");
+
 // Ouvrir la modale
 function ouvrirModale() {
   fenetreModale.hidden = false;
   fenetreModale.setAttribute("aria-hidden", "false");
+  vueGalerie.hidden = false;
+  vueAjoutPhoto.hidden = true;
 }
 
 // Fermer la modale
@@ -159,5 +185,17 @@ if (boutonModifier && fenetreModale) {
     if (event.target === fenetreModale) {
       fermerModale();
     }
+  });
+
+  // Afficher le formulaire d'ajout
+  boutonAjouterPhoto.addEventListener("click", () => {
+    vueGalerie.hidden = true;
+    vueAjoutPhoto.hidden = false;
+  });
+
+  // Revenir à la galerie
+  boutonRetourGalerie.addEventListener("click", () => {
+    vueAjoutPhoto.hidden = true;
+    vueGalerie.hidden = false;
   });
 }
