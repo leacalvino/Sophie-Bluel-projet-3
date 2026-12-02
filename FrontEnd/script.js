@@ -262,104 +262,122 @@ const contenuZoneImage = document.querySelector("#contenu-zone-image");
 champPhoto.addEventListener("change", () => {
   const fichier = champPhoto.files[0];
 
-  if (fichier) {
-    const lecteurImage = new FileReader();
+  if (!fichier) return;
 
-    lecteurImage.onload = (event) => {
-      apercuImage.src = event.target.result;
-
-      apercuImage.hidden = false;
-      contenuZoneImage.hidden = true;
-    };
-
-    lecteurImage.readAsDataURL(fichier);
+  // Vérifier que l'image ne dépasse pas 4 Mo
+  if (fichier.size > 4 * 1024 * 1024) {
+    erreurAjout.textContent = "L'image ne doit pas dépasser 4 Mo.";
+    champPhoto.value = "";
+    apercuImage.src = "";
+    apercuImage.hidden = true;
+    contenuZoneImage.hidden = false;
+    verifierFormulaire();
+    return;
   }
-  // VALIDATION DU FORMULAIRE
 
-  const formulaireAjout = document.querySelector("#formulaire-ajout");
-  const titreProjet = document.querySelector("#titre-projet");
-  const categorieProjet = document.querySelector("#categorie-projet");
-  const boutonValider = document.querySelector("#valider-ajout");
-  const erreurAjout = document.querySelector("#erreur-ajout");
-  function verifierFormulaire() {
-    const fichier = champPhoto.files[0];
-    const titre = titreProjet.value.trim();
-    const categorie = categorieProjet.value;
+  erreurAjout.textContent = "";
 
-    if (fichier && titre !== "" && categorie !== "") {
-      boutonValider.disabled = false;
-    } else {
-      boutonValider.disabled = true;
-    }
+  const lecteurImage = new FileReader();
+
+  lecteurImage.onload = (event) => {
+    apercuImage.src = event.target.result;
+    apercuImage.hidden = false;
+    contenuZoneImage.hidden = true;
+  };
+
+  lecteurImage.readAsDataURL(fichier);
+});
+
+// Cliquer sur l'aperçu pour changer de photo
+apercuImage.addEventListener("click", () => {
+  champPhoto.click();
+});
+
+// VALIDATION DU FORMULAIRE
+
+const formulaireAjout = document.querySelector("#formulaire-ajout");
+const titreProjet = document.querySelector("#titre-projet");
+const categorieProjet = document.querySelector("#categorie-projet");
+const boutonValider = document.querySelector("#valider-ajout");
+const erreurAjout = document.querySelector("#erreur-ajout");
+function verifierFormulaire() {
+  const fichier = champPhoto.files[0];
+  const titre = titreProjet.value.trim();
+  const categorie = categorieProjet.value;
+
+  if (fichier && titre !== "" && categorie !== "") {
+    boutonValider.disabled = false;
+  } else {
+    boutonValider.disabled = true;
   }
-  champPhoto.addEventListener("change", verifierFormulaire);
+}
+champPhoto.addEventListener("change", verifierFormulaire);
 
-  titreProjet.addEventListener("input", verifierFormulaire);
+titreProjet.addEventListener("input", verifierFormulaire);
 
-  categorieProjet.addEventListener("change", verifierFormulaire);
-  formulaireAjout.addEventListener("submit", (event) => {
-    event.preventDefault();
+categorieProjet.addEventListener("change", verifierFormulaire);
+formulaireAjout.addEventListener("submit", (event) => {
+  event.preventDefault();
 
-    const fichier = champPhoto.files[0];
-    const titre = titreProjet.value.trim();
-    const categorie = categorieProjet.value;
+  const fichier = champPhoto.files[0];
+  const titre = titreProjet.value.trim();
+  const categorie = categorieProjet.value;
 
-    if (!fichier || titre === "" || categorie === "") {
-      erreurAjout.textContent = "Veuillez remplir tous les champs.";
-      return;
-    }
+  if (!fichier || titre === "" || categorie === "") {
+    erreurAjout.textContent = "Veuillez remplir tous les champs.";
+    return;
+  }
 
-    erreurAjout.textContent = "";
+  erreurAjout.textContent = "";
 
-    const donneesFormulaire = new FormData();
+  const donneesFormulaire = new FormData();
 
-    donneesFormulaire.append("image", fichier);
-    donneesFormulaire.append("title", titre);
-    donneesFormulaire.append("category", categorie);
-    fetch("http://localhost:5678/api/works", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${connexion}`,
-      },
-      body: donneesFormulaire,
-    })
-      .then((response) => {
-        return response.json().then((data) => {
-          if (!response.ok) {
-            throw new Error(data.message || "Erreur lors de l'ajout du projet");
-          }
+  donneesFormulaire.append("image", fichier);
+  donneesFormulaire.append("title", titre);
+  donneesFormulaire.append("category", categorie);
+  fetch("http://localhost:5678/api/works", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${connexion}`,
+    },
+    body: donneesFormulaire,
+  })
+    .then((response) => {
+      return response.json().then((data) => {
+        if (!response.ok) {
+          throw new Error(data.message || "Erreur lors de l'ajout du projet");
+        }
 
-          return data;
-        });
-      })
-      .then((nouveauProjet) => {
-        console.log("Projet ajouté :", nouveauProjet);
-
-        // Ajouter le projet au tableau
-        tousLesProjets.push(nouveauProjet);
-
-        // Actualiser les deux galeries
-        afficherProjets(tousLesProjets);
-        afficherProjetsModale(tousLesProjets);
-
-        // Vider le formulaire
-        formulaireAjout.reset();
-
-        // Réinitialiser la prévisualisation
-        apercuImage.hidden = true;
-        apercuImage.src = "";
-        contenuZoneImage.hidden = false;
-
-        // Désactiver le bouton
-        boutonValider.disabled = true;
-
-        // Revenir à la galerie de la modale
-        vueAjoutPhoto.hidden = true;
-        vueGalerie.hidden = false;
-      })
-      .catch((error) => {
-        erreurAjout.textContent = error.message;
-        console.error(error);
+        return data;
       });
-  });
+    })
+    .then((nouveauProjet) => {
+      console.log("Projet ajouté :", nouveauProjet);
+
+      // Ajouter le projet au tableau
+      tousLesProjets.push(nouveauProjet);
+
+      // Actualiser les deux galeries
+      afficherProjets(tousLesProjets);
+      afficherProjetsModale(tousLesProjets);
+
+      // Vider le formulaire
+      formulaireAjout.reset();
+
+      // Réinitialiser la prévisualisation
+      apercuImage.hidden = true;
+      apercuImage.src = "";
+      contenuZoneImage.hidden = false;
+
+      // Désactiver le bouton
+      boutonValider.disabled = true;
+
+      // Revenir à la galerie de la modale
+      vueAjoutPhoto.hidden = true;
+      vueGalerie.hidden = false;
+    })
+    .catch((error) => {
+      erreurAjout.textContent = error.message;
+      console.error(error);
+    });
 });

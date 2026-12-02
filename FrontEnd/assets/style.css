@@ -267,7 +267,22 @@ a:hover {
 
 .gallery img {
   width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  display: block;
 }
+
+.gallery figure {
+  width: 100%;
+}
+
+.gallery figcaption {
+  color: #3d3d3d;
+  font-size: 13px;
+  height: 15px;
+  margin-top: 8px;
+}
+
 #contact {
   width: 50%;
   margin: auto;
@@ -409,10 +424,10 @@ footer li {
   position: relative;
   background-color: white;
   width: 630px;
-  min-height: 688px;
+  height: 670px;
   max-width: calc(100% - 40px);
   max-height: calc(100vh - 40px);
-  padding: 60px 100px;
+  padding: 52px 105px;
   box-sizing: border-box;
   border-radius: 10px;
   overflow-y: auto;
@@ -422,11 +437,11 @@ footer li {
 
 .contenu-modale h2 {
   font-family: "Work Sans", sans-serif;
-  font-size: 26px;
+  font-size: 22px;
   font-weight: 400;
   color: black;
   text-align: center;
-  margin: 0 0 40px;
+  margin: 0 0 30px;
 }
 
 /* BOUTONS FERMER */
@@ -452,6 +467,8 @@ footer li {
   border: none;
   font-size: 24px;
   cursor: pointer;
+  font-size: 20px;
+  color: black;
 }
 
 /* GALERIE DANS LA MODALE */
@@ -464,15 +481,18 @@ footer li {
 
 #galerie-modale img {
   width: 100%;
+  height: 90px;
+  object-fit: cover;
   display: block;
 }
 
 /* SEPARATION */
 
 .contenu-modale hr {
+  width: 100%;
   border: none;
   border-top: 1px solid #b3b3b3;
-  margin: 45px 0 35px;
+  margin: 40px 0 27px;
 }
 
 /* BOUTON AJOUTER UNE PHOTO */
@@ -510,4 +530,148 @@ footer li {
   border-radius: 3px;
   cursor: pointer;
   font-size: 15px;
+}
+
+/* FORMULAIRE D'AJOUT DE PROJET */
+
+#formulaire-ajout {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* ZONE DE SELECTION DE LA PHOTO */
+
+#zone-image {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #e8f1f6;
+  border-radius: 3px;
+  height: 169px;
+  width: 100%;
+  margin-bottom: 26px;
+  overflow: hidden;
+}
+
+#contenu-zone-image {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#contenu-zone-image i {
+  font-size: 76px;
+  color: #b9c5cc;
+  margin-bottom: 15px;
+}
+
+#contenu-zone-image label {
+  background-color: #cbd6dc;
+  color: #306685;
+  border-radius: 50px;
+  padding: 10px 30px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+#zone-image label {
+  font-family: "Work Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #306685;
+}
+
+#contenu-zone-image p {
+  font-size: 10px;
+  color: #444;
+  margin-top: 10px;
+}
+
+#apercu-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  cursor: pointer;
+}
+
+#contenu-zone-image[hidden],
+#apercu-image[hidden] {
+  display: none;
+}
+/* CHAMPS DU FORMULAIRE */
+
+#formulaire-ajout > label {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+#formulaire-ajout input[type="text"],
+#formulaire-ajout select {
+  width: 100%;
+  height: 50px;
+  border: none;
+  background-color: white;
+  box-shadow: 0px 4px 14px rgba(0, 0, 0, 0.09);
+  margin-bottom: 25px;
+  padding: 0 15px;
+  box-sizing: border-box;
+  font-family: "Work Sans", sans-serif;
+  font-size: 14px;
+}
+
+/* BOUTON VALIDER */
+
+#valider-ajout {
+  display: block;
+  width: 237px;
+  height: 36px;
+  margin: auto;
+  border: none;
+  border-radius: 60px;
+  background-color: #a6a6a6;
+  color: white;
+  font-family: "Syne", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#valider-ajout:disabled {
+  background-color: #a7a7a7;
+  cursor: not-allowed;
+}
+
+#valider-ajout:not(:disabled) {
+  background-color: #1d6154;
+  cursor: pointer;
+}
+
+/* MESSAGE D'ERREUR */
+
+#erreur-ajout {
+  color: #c0392b;
+  text-align: center;
+  margin-bottom: 15px;
+  font-size: 13px;
+}
+
+#formulaire-ajout input[type="text"],
+#formulaire-ajout select {
+  height: 45px;
+  margin-bottom: 20px;
+}
+
+.contenu-modale hr {
+  margin: 18px 0 27px;
+}
+
+#valider-ajout {
+  width: 204px;
+  height: 30px;
+  padding: 0;
+  font-size: 13px;
 }
