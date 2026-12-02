@@ -100,7 +100,39 @@
 
             <h2>Ajout photo</h2>
 
-            <!-- Le formulaire sera construit ensuite -->
+            <form id="formulaire-ajout">
+              <div id="zone-image">
+                <img id="apercu-image" src="" alt="Aperçu de la photo" hidden />
+
+                <div id="contenu-zone-image">
+                  <i class="fa-regular fa-image"></i>
+
+                  <label for="photo"> + Ajouter photo </label>
+
+                  <input
+                    type="file"
+                    id="photo"
+                    name="image"
+                    accept="image/jpeg, image/png"
+                    hidden
+                  />
+
+                  <p>jpg, png : 4mo max</p>
+                </div>
+              </div>
+
+              <label for="titre-projet">Titre</label>
+              <input type="text" id="titre-projet" name="title" />
+
+              <label for="categorie-projet">Catégorie</label>
+              <select id="categorie-projet" name="category">
+                <option value="">Choisir une catégorie</option>
+              </select>
+
+              <hr />
+
+              <button type="submit" id="valider-ajout" disabled>Valider</button>
+            </form>
           </div>
         </div>
       </div>

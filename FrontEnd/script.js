@@ -241,3 +241,26 @@ if (boutonModifier && fenetreModale) {
     vueGalerie.hidden = false;
   });
 }
+
+// PREVISUALISATION DE LA PHOTO
+
+const champPhoto = document.querySelector("#photo");
+const apercuImage = document.querySelector("#apercu-image");
+const contenuZoneImage = document.querySelector("#contenu-zone-image");
+
+champPhoto.addEventListener("change", () => {
+  const fichier = champPhoto.files[0];
+
+  if (fichier) {
+    const lecteurImage = new FileReader();
+
+    lecteurImage.onload = (event) => {
+      apercuImage.src = event.target.result;
+
+      apercuImage.hidden = false;
+      contenuZoneImage.hidden = true;
+    };
+
+    lecteurImage.readAsDataURL(fichier);
+  }
+});
