@@ -1,5 +1,7 @@
+// Tableau qui stocke l'ensemble des projets récupérés depuis l'API
 let tousLesProjets = [];
 
+// Afficher les projets dans la galerie
 function afficherProjets(projets) {
   const galerie = document.querySelector(".gallery");
 
@@ -185,6 +187,7 @@ if (formulaire) {
 const connexion = localStorage.getItem("connexion");
 
 if (connexion) {
+  document.body.classList.add("connecte");
   document.querySelector("#edition").hidden = false;
   document.querySelector("#modifier-projets").hidden = false;
   document.querySelector("#lien-connexion").textContent = "logout";

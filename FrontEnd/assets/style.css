@@ -153,12 +153,15 @@ h1 {
   font-size: 22px;
   font-weight: 800;
   color: #b1663c;
+  line-height: 1.4;
 }
 
 h1 > span {
   font-family: "Work Sans";
   font-size: 10px;
-  letter-spacing: 0.1em;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 h2 {
@@ -202,26 +205,38 @@ a:hover {
 #introduction {
   display: flex;
   align-items: center;
+  margin-top: 100px;
 }
-#introduction figure {
-  flex: 1;
-}
+
 #introduction img {
   display: block;
   margin: auto;
   width: 80%;
 }
 
-#introduction article {
-  flex: 1;
+#introduction figure {
+  flex: 0 0 50%;
 }
+
+#introduction article {
+  flex: 0 0 50%;
+  max-width: 404px;
+}
+
 #introduction h2 {
-  margin-bottom: 1em;
+  margin: 0 0 1em 0;
 }
 
 #introduction p {
-  margin-bottom: 0.5em;
+  margin-bottom: 1em;
+  line-height: 1;
+  color: #3d3d3d;
 }
+
+#portfolio {
+  margin: 90px 0;
+}
+
 #portfolio h2 {
   text-align: center;
 }
@@ -375,6 +390,7 @@ footer li {
   gap: 8px;
   font-family: "Work Sans", sans-serif;
   font-size: 14px;
+  width: 100%;
 }
 
 #edition[hidden] {
@@ -386,7 +402,7 @@ footer li {
   justify-content: center;
   align-items: center;
   gap: 30px;
-  margin: 50px;
+  margin: 50px 50px 15px;
 }
 
 #modifier-projets {
@@ -437,11 +453,13 @@ footer li {
 
 .contenu-modale h2 {
   font-family: "Work Sans", sans-serif;
-  font-size: 22px;
+  font-size: 26px;
   font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
   color: black;
   text-align: center;
-  margin: 0 0 30px;
+  margin: 0 0 40px;
 }
 
 /* BOUTONS FERMER */
@@ -465,7 +483,6 @@ footer li {
   left: 30px;
   background: none;
   border: none;
-  font-size: 24px;
   cursor: pointer;
   font-size: 20px;
   color: black;
@@ -476,12 +493,13 @@ footer li {
 #galerie-modale {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 8px;
+  gap: 26px 8px;
+  margin-bottom: 60px;
 }
 
 #galerie-modale img {
   width: 100%;
-  height: 90px;
+  height: 102px;
   object-fit: cover;
   display: block;
 }
@@ -492,7 +510,7 @@ footer li {
   width: 100%;
   border: none;
   border-top: 1px solid #b3b3b3;
-  margin: 40px 0 27px;
+  margin: 18px 0 27px;
 }
 
 /* BOUTON AJOUTER UNE PHOTO */
@@ -501,7 +519,7 @@ footer li {
   display: block;
   width: 237px;
   max-width: 100%;
-  margin: auto;
+  margin: 40px auto 0;
   padding: 10px;
   border: none;
   border-radius: 60px;
@@ -522,14 +540,15 @@ footer li {
   position: absolute;
   top: 5px;
   right: 5px;
-  width: 30px;
-  height: 30px;
+  width: 17px;
+  height: 17px;
+  padding: 0;
   background-color: black;
   color: white;
   border: none;
   border-radius: 3px;
   cursor: pointer;
-  font-size: 15px;
+  font-size: 10px;
 }
 
 /* FORMULAIRE D'AJOUT DE PROJET */
@@ -553,18 +572,21 @@ footer li {
   width: 100%;
   margin-bottom: 26px;
   overflow: hidden;
+  padding: 16px;
+  box-sizing: border-box;
 }
 
 #contenu-zone-image {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
 }
 
 #contenu-zone-image i {
   font-size: 76px;
   color: #b9c5cc;
-  margin-bottom: 15px;
+  margin-bottom: 10px;
 }
 
 #contenu-zone-image label {
@@ -587,13 +609,15 @@ footer li {
 #contenu-zone-image p {
   font-size: 10px;
   color: #444;
-  margin-top: 10px;
+  margin-top: 5px;
 }
 
 #apercu-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
   display: block;
   cursor: pointer;
 }
@@ -612,11 +636,11 @@ footer li {
 #formulaire-ajout input[type="text"],
 #formulaire-ajout select {
   width: 100%;
-  height: 50px;
+  height: 45px;
   border: none;
   background-color: white;
   box-shadow: 0px 4px 14px rgba(0, 0, 0, 0.09);
-  margin-bottom: 25px;
+  margin-bottom: 20px;
   padding: 0 15px;
   box-sizing: border-box;
   font-family: "Work Sans", sans-serif;
@@ -638,6 +662,7 @@ footer li {
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
+  padding: 0;
 }
 
 #valider-ajout:disabled {
@@ -659,19 +684,13 @@ footer li {
   font-size: 13px;
 }
 
-#formulaire-ajout input[type="text"],
-#formulaire-ajout select {
-  height: 45px;
-  margin-bottom: 20px;
+body.connecte #portfolio {
+  margin-top: 100px;
+}
+body.connecte .titre-projets {
+  margin-bottom: 50px;
 }
 
-.contenu-modale hr {
-  margin: 18px 0 27px;
-}
-
-#valider-ajout {
-  width: 204px;
-  height: 30px;
+#zone-image:has(#apercu-image:not([hidden])) {
   padding: 0;
-  font-size: 13px;
 }
