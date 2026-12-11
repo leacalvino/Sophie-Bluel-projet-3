@@ -73,3 +73,15 @@ body {
 main {
   flex: 1;
 }
+
+#erreur-connexion {
+  color: #b1663c;
+  text-align: center;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+#login-form button {
+  display: block;
+  margin: 0 auto;
+}

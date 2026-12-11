@@ -82,51 +82,6 @@ fetch("http://localhost:5678/api/categories")
     });
   });
 
-// ÉTAPE 5.2 - AUTHENTIFICATION DE L’UTILISATEUR
-
-// CONNEXION
-const formulaire = document.querySelector("#login-form");
-
-if (formulaire) {
-  const email = document.querySelector("#email");
-  const motDePasse = document.querySelector("#mdp");
-  const erreurConnexion = document.querySelector("#erreur-connexion");
-
-  formulaire.addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    const emailSaisi = email.value;
-    const motDePasseSaisi = motDePasse.value;
-
-    fetch("http://localhost:5678/api/users/login", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        email: emailSaisi,
-        password: motDePasseSaisi,
-      }),
-    })
-      .then((response) => {
-        return response.json().then((data) => {
-          if (!response.ok) {
-            throw new Error(data.message || "Identifiants incorrects");
-          }
-
-          return data;
-        });
-      })
-      .then((data) => {
-        localStorage.setItem("connexion", data.token);
-        window.location.href = "index.html";
-      })
-      .catch((error) => {
-        erreurConnexion.textContent = error.message;
-      });
-  });
-}
-
 // ÉTAPE 5.3 - AFFICHER L’ACCUEIL APRÈS CONNEXION
 
 // ACCUEIL CONNECTÉ
@@ -288,6 +243,14 @@ champPhoto.addEventListener("change", () => {
   }
 
   erreurAjout.textContent = "";
+
+  const formatsAutorises = ["image/jpeg", "image/png"];
+
+  if (!formatsAutorises.includes(fichier.type)) {
+    erreurAjout.textContent = "Seuls les formats JPG et PNG sont acceptés.";
+    champPhoto.value = "";
+    return;
+  }
 
   const lecteurImage = new FileReader();
 
